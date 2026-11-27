@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>FreeCSharp</RootNamespace>
+    <AssemblyName>freecsharp</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      根目录下只有 Program.cs 参与编译。
+      其它 .cs（例如 helloworld.cs）都当作「单文件脚本」独立运行（见 README），
+      否则每个带顶级语句的文件都会和 Program.cs 抢入口，报 CS8802。
+    -->
+    <Compile Remove="*.cs" />
+    <Compile Include="Program.cs" />
+
+    <!-- scratch 目录同样不参与编译 -->
+    <Compile Remove="scratch/**/*.cs" />
+  </ItemGroup>
+
+</Project>

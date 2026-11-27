@@ -1,0 +1,42 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // F5 调试「当前打开的这个 .cs 文件」：
+      // 先把它编译到 .artifacts/<文件名>/，再用标准 .NET 调试器启动。
+      // 单文件脚本（含 scratch/ 里的）同样适用，断点可用。
+      "name": "调试当前文件 (F5)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build 当前脚本",
+      "program": "${workspaceFolder}/.artifacts/${fileBasenameNoExtension}/${fileBasenameNoExtension}.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true
+    },
+    {
+      // 固定调试主项目（入口 Program.cs），适合 Program.cs 里引用多个类文件时用
+      "name": "调试主项目 Program.cs",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/bin/Debug/net10.0/freecsharp.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false,
+      "justMyCode": true,
+      "env": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "附加到进程",
+      "type": "coreclr",
+      "request": "attach",
+      "processId": "${command:pickProcess}"
+    }
+  ]
+}

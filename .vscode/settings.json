@@ -1,0 +1,64 @@
+{
+  // ─────────── .NET / C# ───────────
+  // 只加载本工作区的解决方案，避免多个 .sln 时反复弹选择框
+  "dotnet.defaultSolution": "freecsharp.sln",
+  "dotnet.server.useOmnisharp": false,
+  "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+  "dotnet.completion.triggerCompletionInArgumentLists": true,
+  "dotnet.projects.enableFileBasedPrograms": true,
+  "dotnet.fileBasedApps.enableAutomaticDiscovery": true,
+
+  // 参数名内联提示，写代码更直观
+  "dotnet.inlayHints.enableInlayHintsForParameters": true,
+  "dotnet.inlayHints.enableInlayHintsForLiteralParameters": true,
+  "dotnet.inlayHints.enableInlayHintsForIndexerParameters": true,
+  "dotnet.inlayHints.enableInlayHintsForObjectCreationParameters": true,
+  "dotnet.inlayHints.enableInlayHintsForOtherParameters": true,
+  "dotnet.codeLens.enableReferencesCodeLens": true,
+
+  // 调试时用集成终端，ReadLine() 也能正常输入
+  "csharp.debug.console": "integratedTerminal",
+  "csharp.format.enable": true,
+
+  // ─────────── 编辑器 ───────────
+  "[csharp]": {
+    "editor.defaultFormatter": "ms-dotnettools.csharp",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[json]": {
+    "editor.tabSize": 2
+  },
+  "[markdown]": {
+    "editor.trimAutoWhitespace": false
+  },
+
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.stickyScroll.enabled": true,
+  "editor.suggest.showSnippets": true,
+
+  // 中文路径 + UTF-8 源码
+  "files.encoding": "utf8",
+  "files.eol": "\r\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "off",
+
+  // 资源管理器里隐藏编译产物
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.artifacts": true,
+    "**/.vs": true,
+    "**/*.user": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

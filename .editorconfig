@@ -1,0 +1,33 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,jsonc,yml,yaml,md,csproj,props,targets}]
+indent_size = 2
+
+[*.cs]
+indent_size = 4
+
+# 命名空间用文件范围写法：namespace Foo;
+csharp_style_namespace_declarations = file_scoped:warning
+
+# var 使用风格
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+
+# 其它风格
+csharp_prefer_braces = true:suggestion
+csharp_prefer_simple_using_statement = true:suggestion
+csharp_new_line_before_open_brace = all
+csharp_space_before_open_square_brackets = false
+
+# using 排序
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false

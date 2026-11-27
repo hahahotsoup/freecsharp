@@ -1,0 +1,101 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "编译整个解决方案（调试主项目前自动执行）",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/freecsharp.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "build 当前脚本",
+      "detail": "把当前 .cs 编译到 .artifacts/，供 F5 调试单文件脚本",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${file}",
+        "-p:OutDir=${workspaceFolder}/.artifacts/${fileBasenameNoExtension}/"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "run",
+      "detail": "运行主项目 Program.cs",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/freecsharp.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "运行当前脚本",
+      "detail": "dotnet run --file <当前 .cs 文件>：不调试，直接跑",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "run",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "label": "clean",
+      "detail": "清理编译产物",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "clean",
+        "${workspaceFolder}/freecsharp.csproj"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "新建控制台项目",
+      "detail": "新建一个标准控制台项目并加入解决方案（名称不要含空格）",
+      "type": "shell",
+      "command": "dotnet new console -o ${input:projectName} && dotnet sln freecsharp.sln add ${input:projectName}",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "projectName",
+      "type": "promptString",
+      "description": "新项目名称（会创建同名文件夹）"
+    }
+  ]
+}
