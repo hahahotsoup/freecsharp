@@ -1,3 +1,9 @@
+什么都没有喵 只是用来随便玩玩csharp的喵
+
+用vibecoding配置了一下
+
+---
+
 # freecsharp —— C# 练习工作区
 
 已经配好 VS Code + .NET 10，打开就能写、能跑、能调试。
